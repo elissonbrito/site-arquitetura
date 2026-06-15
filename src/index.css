@@ -1,0 +1,62 @@
+@import '@fontsource/cormorant-garamond/300.css';
+@import '@fontsource/cormorant-garamond/300-italic.css';
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/400-italic.css';
+@import '@fontsource/inter/300.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-canvas text-ink font-body font-light antialiased;
+    cursor: none;
+  }
+  * { box-sizing: border-box; }
+}
+
+@layer utilities {
+  .text-ink-40  { color: rgba(26,26,24,.40); }
+  .text-ink-55  { color: rgba(26,26,24,.55); }
+  .border-ink-8 { border-color: rgba(26,26,24,.08); }
+  .border-ink-14{ border-color: rgba(26,26,24,.14); }
+  .bg-ink-5     { background-color: rgba(26,26,24,.05); }
+}
+
+/* Custom cursor */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  transition: opacity .2s;
+}
+.cursor-dot  { width: 5px; height: 5px; background: #1A1A18; }
+.cursor-ring {
+  width: 32px; height: 32px;
+  border: 1px solid rgba(26,26,24,.35);
+  transition: width .25s, height .25s, border-color .25s;
+}
+.cursor-ring.hover {
+  width: 56px; height: 56px;
+  border-color: rgba(26,26,24,.7);
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .7s cubic-bezier(.4,0,.2,1),
+              transform .7s cubic-bezier(.4,0,.2,1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
